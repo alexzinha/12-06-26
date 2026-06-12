@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Desbloqueie Meu Coração 💜</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Georgia, serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:
+    radial-gradient(circle at top, rgba(255,255,255,.12), transparent 30%),
+    linear-gradient(180deg,#0f0820,#1b1035,#2a1749,#12091f);
+    overflow:hidden;
+    position:relative;
+}
+
+.tela{
+    text-align:center;
+    color:white;
+    padding:30px;
+    max-width:700px;
+}
+
+
+#tela2,
+#tela3,
+#tela4,
+#tela5{
+    display:none;
+}
+
+.envelope{
+    font-size:100px;
+    margin-bottom:20px;
+    animation:flutuar 3s infinite ease-in-out;
+    filter:
+    drop-shadow(0 0 20px rgba(214,143,255,.5))
+    drop-shadow(0 0 40px rgba(214,143,255,.3));
+}
+
+h1{
+    margin-bottom:15px;
+}
+
+p{
+    line-height:1.6;
+    margin-bottom:20px;
+}
+
+.progresso{
+    display:flex;
+    justify-content:center;
+    gap:12px;
+    margin-bottom:25px;
+    font-size:30px;
+}
+
+#respostas{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+    align-items:center;
+}
+
+button{
+    padding:12px 28px;
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+    font-size:16px;
+    background:#d68fff;
+    color:white;
+    transition:.3s;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+@keyframes flutuar{
+    0%{ transform:translateY(0px); }
+    50%{ transform:translateY(-10px); }
+    100%{ transform:translateY(0px); }
+}
+
+.estrelas{
+    position:absolute;
+    width:100%;
+    height:100%;
+    pointer-events:none;
+}
+
+.estrelas::before{
+    content:"";
+    position:absolute;
+    width:3px;
+    height:3px;
+    background:white;
+    box-shadow:
+    5vw 10vh white,
+    15vw 20vh white,
+    25vw 5vh white,
+    35vw 15vh white,
+    45vw 8vh white,
+    55vw 25vh white,
+    65vw 12vh white,
+    75vw 18vh white,
+    85vw 7vh white,
+    95vw 30vh white,
+    10vw 70vh white,
+    30vw 80vh white,
+    50vw 65vh white,
+    70vw 75vh white,
+    90vw 85vh white;
+    animation:piscar 3s infinite alternate;
+}
+
+@keyframes piscar{
+    from{ opacity:.3; }
+    to{ opacity:1; }
+}
+
+#listaPalavras{
+    margin:20px 0;
+    display:grid;
+    grid-template-columns:repeat(2, 1fr);
+    gap:10px;
+    text-align:left;
+}
+
+#cacaPalavras{
+    margin-top:25px;
+    padding:16px;
+    border:2px solid rgba(255,255,255,.15);
+    border-radius:20px;
+    overflow-x:auto;
+}
+
+.grade{
+    display:grid;
+    grid-template-columns:repeat(12, 28px);
+    gap:5px;
+    justify-content:center;
+}
+
+.letra{
+    width:28px;
+    height:28px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    border-radius:7px;
+    cursor:pointer;
+    transition:.2s;
+    user-select:none;
+    font-size:17px;
+}
+
+.letra:hover{
+    background:rgba(214,143,255,.25);
+}
+
+.letra.selecionada,
+.letra.encontrada{
+    background:#d68fff;
+    color:white;
+    box-shadow:0 0 14px #d68fff;
+}
+input{
+    margin-top:10px;
+    padding:12px 18px;
+    border:none;
+    border-radius:25px;
+    outline:none;
+    font-size:16px;
+    text-align:center;
+    color:#3b1f5e;
+}
+
+#mensagemSenha{
+    margin-top:15px;
+    color:#ffb6d9;
+}
+
+#surpresaQuiz{
+    display:none;
+    margin-top:30px;
+    animation:subirSurpresa 1s ease;
+}
+
+.brilhoSurpresa{
+    font-size:42px;
+    margin-bottom:10px;
+    animation:flutuar 2s infinite ease-in-out;
+}
+
+#surpresaQuiz h2{
+    margin-bottom:10px;
+    color:#fff;
+}
+
+#surpresaQuiz p{
+    margin-bottom:10px;
+    color:#f4d9ff;
+}
+
+@keyframes subirSurpresa{
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.cartaFinal{
+    margin-top:25px;
+    max-height:420px;
+    overflow-y:auto;
+    padding:28px;
+    background:#fff8e7;
+    color:#3b1f1f;
+    border-radius:18px;
+    text-align:left;
+    line-height:1.8;
+    box-shadow:
+        0 0 25px rgba(214,143,255,.25);
+    position:relative;
+    animation:
+        cartaEntrando 1.2s ease,
+        brilhoCarta 4s infinite ease-in-out;
+}
+
+.cartaFinal p{
+    margin-bottom:18px;
+}
+
+.cartaFinal::before{
+    content:"💌";
+    position:absolute;
+    top:-18px;
+    right:22px;
+    font-size:34px;
+    filter:drop-shadow(0 0 10px rgba(214,143,255,.5));
+    animation:flutuar 3s infinite ease-in-out;
+}
+
+.cartaFinal::after{
+    content:"";
+    position:absolute;
+    inset:12px;
+    border:1px solid rgba(214,143,255,.25);
+    border-radius:16px;
+    pointer-events:none;
+}
+
+.tela{
+    animation:entrarTela .8s ease;
+    position:relative;
+z-index:2;
+}
+
+@keyframes entrarTela{
+    from{
+        opacity:0;
+        transform:translateY(20px) scale(.98);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0) scale(1);
+    }
+}
+
+#tela3{
+    max-width:520px;
+}
+
+#tituloPergunta{
+    font-size:16px;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    color:#d8b4ff;
+    margin-bottom:18px;
+    opacity:.85;
+}
+
+#textoPergunta{
+    font-size:24px;
+    line-height:1.4;
+    margin-bottom:25px;
+    color:white;
+    text-shadow:0 0 12px rgba(214,143,255,.35);
+}
+
+.progresso span{
+    transition:.3s;
+    display:inline-block;
+}
+
+.progresso span:not(:empty){
+    animation:pulsarMini .8s ease;
+}
+
+#senhaCarta{
+    margin-bottom:25px;
+}
+
+@keyframes pulsarMini{
+    0%{
+        transform:scale(1);
+    }
+
+    50%{
+        transform:scale(1.25);
+    }
+
+    100%{
+        transform:scale(1);
+    }
+} 
+
+.botaoBrilhante{
+    animation:brilhoBotao 2s infinite ease-in-out;
+    box-shadow:0 0 18px rgba(214,143,255,.55);
+}
+
+@keyframes brilhoBotao{
+    0%{
+        box-shadow:0 0 10px rgba(214,143,255,.35);
+    }
+
+    50%{
+        box-shadow:0 0 25px rgba(214,143,255,.9);
+    }
+
+    100%{
+        box-shadow:0 0 10px rgba(214,143,255,.35);
+    }
+}
+
+#tela5{
+    animation:entradaCarta 1.2s ease;
+}
+
+@keyframes entradaCarta{
+
+    from{
+        opacity:0;
+        transform:
+        translateY(40px)
+        scale(.95);
+    }
+
+    to{
+        opacity:1;
+        transform:
+        translateY(0)
+        scale(1);
+    }
+
+}
+
+#abrindoCarta{
+    display:none;
+    margin-top:25px;
+    font-size:22px;
+    color:#ffdff6;
+    animation:pulsarCarta 1.5s infinite;
+}
+
+@keyframes pulsarCarta{
+
+    0%{
+        opacity:.4;
+        transform:scale(1);
+    }
+
+    50%{
+        opacity:1;
+        transform:scale(1.08);
+    }
+
+    100%{
+        opacity:.4;
+        transform:scale(1);
+    }
+
+}
+
+@keyframes cartaEntrando{
+
+    from{
+        opacity:0;
+        transform:
+        translateY(50px)
+        scale(.95);
+    }
+
+    to{
+        opacity:1;
+        transform:
+        translateY(0)
+        scale(1);
+    }
+
+}
+
+.cartaFinal{
+
+    animation:
+    cartaEntrando 1.2s ease;
+
+}
+
+#tela5 h1{
+    text-shadow:
+        0 0 10px rgba(214,143,255,.5),
+        0 0 25px rgba(214,143,255,.25);
+    animation:tituloCarta 1.4s ease;
+}
+
+.cartaFinal{
+    position:relative;
+    animation:
+        cartaEntrando 1.2s ease,
+        brilhoCarta 4s infinite ease-in-out;
+}
+
+.cartaFinal::before{
+    content:"💌";
+    position:right;
+    top:-18px;
+    right:12px;
+    font-size:40px;
+    filter:drop-shadow(0 0 10px rgba(214,143,255,.5));
+    animation:flutuar 3s infinite ease-in-out;
+}
+
+.cartaFinal::after{
+    content:"";
+    position:absolute;
+    inset:12px;
+    border:1px solid rgba(214,143,255,.25);
+    border-radius:16px;
+    pointer-events:none;
+}
+
+@keyframes tituloCarta{
+    from{
+        opacity:0;
+        transform:translateY(-20px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@keyframes brilhoCarta{
+    0%{
+        box-shadow:
+            0 0 20px rgba(214,143,255,.18);
+    }
+
+    50%{
+        box-shadow:
+            0 0 35px rgba(214,143,255,.42);
+    }
+
+    100%{
+        box-shadow:
+            0 0 20px rgba(214,143,255,.18);
+    }
+}
+
+ body::before{
+    content:"";
+
+    position:fixed;
+
+    width:600px;
+    height:600px;
+
+    top:50%;
+    left:50%;
+
+    transform:
+        translate(-50%,-50%);
+
+    border-radius:50%;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(214,143,255,.18),
+            transparent 70%
+        );
+
+    pointer-events:none;
+
+    z-index:-1;
+}
+
+.coracoesFundo{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    overflow:hidden;
+    z-index:1;
+}
+
+.coracoesFundo span{
+    position:absolute;
+    color:rgba(255,255,255,.45);
+    font-size:14px;
+    font-weight:normal;
+    animation:coracaoSubindo linear infinite;
+}
+
+.coracoesFundo span:nth-child(1){
+    left:8%;
+    animation-duration:45s;
+    animation-delay:-2s;
+}
+
+.coracoesFundo span:nth-child(2){
+    left:18%;
+    animation-duration:55s;
+    animation-delay:-10s;
+    color:rgba(255,255,255,.55);
+}
+
+.coracoesFundo span:nth-child(3){
+    left:28%;
+    animation-duration:47s;
+    animation-delay:-18s;
+}
+
+.coracoesFundo span:nth-child(4){
+    left:38%;
+    animation-duration:50s;
+    animation-delay:-6s;
+    color:rgba(255,255,255,.6);
+}
+
+.coracoesFundo span:nth-child(5){
+    left:48%;
+    animation-duration:40s;
+    animation-delay:-14s;
+}
+
+.coracoesFundo span:nth-child(6){
+    left:58%;
+    animation-duration:56s;
+    animation-delay:-22s;
+}
+
+.coracoesFundo span:nth-child(7){
+    left:68%;
+    animation-duration:46s;
+    animation-delay:-4s;
+    color:rgba(255,255,255,.58);
+}
+
+.coracoesFundo span:nth-child(8){
+    left:78%;
+    animation-duration:50s;
+    animation-delay:-16s;
+}
+
+.coracoesFundo span:nth-child(9){
+    left:88%;
+    animation-duration:57s;
+    animation-delay:-8s;
+    color:rgba(255,255,255,.6);
+}
+
+.coracoesFundo span:nth-child(10){
+    left:95%;
+    animation-duration:49s;
+    animation-delay:-20s;
+}
+
+@keyframes coracaoSubindo{
+    from{
+        transform:translateY(110vh) rotate(0deg);
+        opacity:0;
+    }
+
+    15%{
+        opacity:.35;
+    }
+
+    85%{
+        opacity:.35;
+    }
+
+    to{
+        transform:translateY(-120px) rotate(20deg);
+        opacity:0;
+    }
+}
+
+@media (max-width:600px){
+    .envelope{
+        font-size:80px;
+    }
+
+    h1{
+        font-size:24px;
+    }
+
+    button{
+        width:100%;
+        max-width:320px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+    <audio id="musicaFundo" loop>
+    <source src="musica.m4a" type="audio/mpeg">
+</audio>
+
+<div class="coracoesFundo">
+    <span>♡</span>
+    <span>❤︎</span>
+    <span>♡</span>
+    <span>❤︎</span>
+    <span>♡</span>
+    <span>♡</span>
+    <span>❤︎</span>
+    <span>♡</span>
+    <span>❤︎</span>
+    <span>♡</span>
+</div>
+
+<div class="estrelas"></div>
+
+<!-- TELA 1 -->
+
+<div class="tela" id="tela1">
+
+    <div class="envelope">
+        💌
+    </div>
+
+    <h1>Você recebeu uma mensagem especial</h1>
+
+    <p>
+        Mas apenas a dona do meu coração consegue desbloqueá-la.
+    </p>
+
+    <button onclick="iniciarJornada()">
+        💜 Iniciar Desafio
+    </button>
+
+</div>
+
+<!-- TELA 2 - CAÇA PALAVRAS -->
+
+<div class="tela" id="tela2">
+
+    <h1>Encontre as palavras ❤️</h1>
+
+    <p>
+        Algumas palavras fazem parte da nossa história.
+        Você consegue encontrar todas elas?
+    </p>
+
+    <div id="listaPalavras">
+        <div>☐ JUNHO</div>
+        <div>☐ DESTINO</div>
+        <div>☐ PERSEVERANÇA</div>
+        <div>☐ DESEJO</div>
+        <div>☐ UNIVERSO</div>
+        <div>☐ AMOR</div>
+        <div>☐ SAUDADE</div>
+        <div>☐ PACIENCIA</div>
+    </div>
+
+    <div id="cacaPalavras">
+        <div id="grade" class="grade"></div>
+    </div>
+
+    <div id="surpresaQuiz">
+    <div class="brilhoSurpresa">✨</div>
+
+    <h2>Uau vida, conseguiu mesmo!</h2>
+
+    <p>
+        Mas ainda não acabou 🙈
+    </p>
+
+    <button onclick="abrirQuiz()">
+        💜 Continuar
+    </button>
+</div>
+</div>
+
+<!-- TELA 3 - QUIZ -->
+
+<div class="tela" id="tela3">
+
+    <div class="progresso">
+        <span id="c1">🤍</span>
+        <span id="c2">🤍</span>
+        <span id="c3">🤍</span>
+        <span id="c4">🤍</span>
+        <span id="c5">🤍</span>
+        <span id="c6">🤍</span>
+    </div>
+
+    <h1 id="tituloPergunta"></h1>
+
+    <p id="textoPergunta"></p>
+
+    <div id="respostas"></div>
+
+</div>
+
+<!-- TELA 4 - SENHA DA CARTA -->
+
+<div class="tela" id="tela4">
+
+    <div class="envelope">
+        💌
+    </div>
+
+    <h1>Esta carta está protegida</h1>
+
+    <p>
+        Digite a senha para abrir.
+    </p>
+
+    <input
+        type="text"
+        id="senhaCarta"
+        placeholder="Digite a senha"
+        autocomplete="new-password"
+    >
+
+    <br>
+
+    <button onclick="verificarSenha()">
+        💜 Desbloquear
+    </button>
+
+    <p id="mensagemSenha"></p>
+
+    <div id="abrindoCarta">
+    💌<br>
+    Carregando sua carta...
+</div>
+
+</div>
+
+<!-- TELA 5 - CARTA ABERTA -->
+
+<div class="tela" id="tela5">
+
+    <h1>💜 Feliz dia dos namorados 💜</h1>
+
+    <div class="cartaFinal">
+
+    <p>
+        São dias e dias.
+    </p>
+
+    <p>
+        Alguns difíceis.
+    </p>
+
+    <p>
+        Outros fáceis.
+    </p>
+
+    <p>
+        Outros quase — mas nunca — impossíveis.
+    </p>
+
+    <p>
+        Aqueles que pedem um beijo com gosto de café
+        (ou pão de queijo) quentinho no início da manhã
+        como forma de dizer:
+    </p>
+
+    <p>
+        "Tenha um bom dia".
+    </p>
+
+    <p>
+        E aqueles que pedem um curativo em forma de abraço
+        no final da noite, pra sarar o caos que foi nas últimas horas.
+    </p>
+
+    <p>
+        É difícil porque tem dias que só a sua presença física
+        resolveria as coisas.
+    </p>
+
+    <p>
+        Mas é fácil porque apesar de estar na outra ponta do país,
+        você segue com a mesma vontade e a mesma paciência que eu
+        pra fazer dar certo.
+    </p>
+
+    <p>
+        É fácil porque é você.
+    </p>
+
+    <p>
+        Hoje, estou aqui pela bilionésima vez
+        pra dizer que eu te amo.
+    </p>
+
+    <p>
+        E que sim,
+    </p>
+
+    <p>
+        eu tenho certeza que te quero
+    </p>
+
+    <p>
+        e não aceito menos que isso.
+    </p>
+
+    <p>
+        Será que deu pra entender?
+    </p>
+
+    <p>
+        Eu sei que hoje é só o nosso primeiro dia dos namorados
+        sendo uma da outra.
+    </p>
+
+    <p>
+        Mas e se eu te contar que já tô planejando
+        a nossa boda de vinho?
+    </p>
+
+    <p>
+        As outras eu não sei,
+        mas nós não podemos deixar de comemorar essa.
+    </p>
+
+    <p>
+        Não quero viver o resto da minha juventude
+        e a minha velhice com alguém que não seja você.
+    </p>
+
+    <p>
+        Temos uma contagem regressiva em jogo.
+    </p>
+
+    <p>
+        E sei que quando ela acabar,
+        ainda vou sentir que estou sonhando.
+    </p>
+
+    <p>
+        17 dias até estar dentro do seu abraço.
+    </p>
+
+    <p>
+        Até que sinta meus batimentos cardíacos
+        prestes a rasgar o meu peito.
+    </p>
+
+    <p>
+        E meu coração sair correndo por aquele lugar,
+        saltitando e gritando de emoção e de felicidade.
+    </p>
+
+    <p>
+        O difícil?
+    </p>
+
+    <p>
+        São só três dias juntas.
+    </p>
+
+    <p>
+        O fácil?
+    </p>
+
+    <p>
+        São só os primeiros três dias juntas.
+    </p>
+
+    <p>
+        Eu te amo muito.
+    </p>
+
+    <p>
+        E mal posso esperar pra dividir a vida com você,
+        meu amor.
+    </p>
+
+</div>
+
+</div>
+
+<script>
+const perguntas = [
+    {
+        pergunta: "Onde nós nos conhecemos?",
+        correta: "De outras vidas",
+        respostas: ["Facebook", "Instagram", "Na escola", "De outras vidas"]
+    },
+    {
+        pergunta: "O que eu costumo fazer quando estou ansiosa?",
+        correta: "Me isolar",
+        respostas: ["Comprar chocolate", "Me isolar", "Dormir o dia inteiro", "Ficar brava com todo mundo"]
+    },
+    {
+        pergunta: "O que eu mais amo em nós duas?",
+        correta: "A gente",
+        respostas: ["As conversas", "Os momentos", "A gente", "As coincidências"]
+    },
+    {
+        pergunta: "Quando penso no nosso futuro, o que eu mais desejo?",
+        correta: "Construir uma vida do seu lado",
+        respostas: ["Viajar o mundo", "Construir uma vida do seu lado", "Ter muitos gatos", "Morar na praia"]
+    },
+    {
+        pergunta: "Quem eu escolheria em todas as versões da minha vida?",
+        correta: "TODAS",
+        respostas: ["Você", "You", "Tú", "Usted", "Vossa Senhoria"]
+    },
+    {
+        pergunta: "Se eu pudesse escolher um lugar para sempre voltar...",
+        correta: "Seu abraço",
+        respostas: ["Minha casa", "Uma praia", "Seu abraço", "Minha cama"]
+    }
+];
+
+const gradeLetras = [
+    ["X","J","U","N","H","O","V","A","R","L","Q","M"],
+    ["C","Z","B","D","F","G","H","I","K","P","D","N"],
+    ["S","A","L","G","M","D","R","T","Y","S","E","W"],
+    ["A","E","U","N","I","V","E","R","S","O","S","P"],
+    ["U","Q","T","R","H","D","M","S","P","Q","T","A"],
+    ["D","E","L","N","E","B","I","A","E","V","I","L"],
+    ["A","T","S","A","M","O","R","O","F","J","N","S"],
+    ["D","R","U","E","X","A","B","C","N","K","O","Q"],
+    ["E","F","G","U","J","W","E","H","A","C","L","D"],
+    ["P","E","R","S","E","V","E","R","A","N","Ç","A"],
+    ["K","A","R","L","Q","Z","X","V","B","N","P","A"],
+    ["D","P","A","C","I","E","N","C","I","A","M","R"]
+];
+
+let selecionando = false;
+let letrasSelecionadas = [];
+
+const palavrasValidas = [
+    "JUNHO",
+    "DESTINO",
+    "UNIVERSO",
+    "PERSEVERANÇA",
+    "DESEJO",
+    "AMOR",
+    "SAUDADE",
+    "PACIENCIA"
+];
+
+let palavrasEncontradas = [];
+let perguntaAtual = 0;
+
+function iniciarJornada(){
+
+    const musica = document.getElementById("musicaFundo");
+
+    musica.volume = 0.35;
+    musica.play()
+.then(() => {
+    console.log("Música iniciada");
+})
+.catch((erro) => {
+    console.log("Erro:", erro);
+});
+
+    document.getElementById("tela1").style.display = "none";
+    document.getElementById("tela2").style.display = "block";
+    criarGrade();
+}
+
+function criarGrade(){
+    const grade = document.getElementById("grade");
+    grade.innerHTML = "";
+
+    gradeLetras.forEach((linha, linhaIndex) => {
+        linha.forEach((letra, colunaIndex) => {
+            const celula = document.createElement("div");
+
+            celula.classList.add("letra");
+            celula.textContent = letra;
+
+            celula.dataset.linha = linhaIndex;
+            celula.dataset.coluna = colunaIndex;
+
+            celula.addEventListener("mousedown", () => {
+                iniciarSelecao(celula);
+            });
+
+            celula.addEventListener("mouseover", () => {
+                if(selecionando){
+                    selecionarLetra(celula);
+                }
+            });
+
+            celula.addEventListener("touchstart", (event) => {
+                event.preventDefault();
+                iniciarSelecao(celula);
+            });
+
+            celula.addEventListener("touchmove", (event) => {
+                event.preventDefault();
+
+                const toque = event.touches[0];
+                const elemento = document.elementFromPoint(
+                    toque.clientX,
+                    toque.clientY
+                );
+
+                if(elemento && elemento.classList.contains("letra")){
+                    selecionarLetra(elemento);
+                }
+            });
+
+            grade.appendChild(celula);
+        });
+    });
+}
+
+function iniciarSelecao(celula){
+    selecionando = true;
+    letrasSelecionadas = [];
+
+    document.querySelectorAll(".letra.selecionada").forEach(letra => {
+        letra.classList.remove("selecionada");
+    });
+
+    selecionarLetra(celula);
+}
+
+function selecionarLetra(celula){
+    if(!letrasSelecionadas.includes(celula)){
+        letrasSelecionadas.push(celula);
+        celula.classList.add("selecionada");
+    }
+}
+
+document.addEventListener("mouseup", finalizarSelecao);
+document.addEventListener("touchend", finalizarSelecao);
+
+function finalizarSelecao(){
+    selecionando = false;
+
+    const palavraFormada = letrasSelecionadas
+        .map(celula => celula.textContent)
+        .join("");
+
+    if(palavrasValidas.includes(palavraFormada)){
+        letrasSelecionadas.forEach(celula => {
+            celula.classList.add("encontrada");
+            celula.classList.remove("selecionada");
+        });
+
+        if(!palavrasEncontradas.includes(palavraFormada)){
+            palavrasEncontradas.push(palavraFormada);
+            marcarPalavraNaLista(palavraFormada);
+        }
+    }else{
+        letrasSelecionadas.forEach(celula => {
+            celula.classList.remove("selecionada");
+        });
+    }
+
+    letrasSelecionadas = [];
+}
+
+function marcarPalavraNaLista(palavra){
+    const itens = document.querySelectorAll("#listaPalavras div");
+
+    itens.forEach(item => {
+        if(item.textContent.includes(palavra)){
+            item.textContent = "☑ " + palavra;
+            item.style.color = "#d68fff";
+            item.style.textShadow = "0 0 10px #d68fff";
+        }
+    });
+
+    if(palavrasEncontradas.length === palavrasValidas.length){
+      const surpresa = document.getElementById("surpresaQuiz");
+
+surpresa.style.display = "block";
+
+surpresa.scrollIntoView({
+    behavior: "smooth",
+    block: "center"
+});
+    }
+}
+
+function abrirQuiz(){
+    document.getElementById("tela2").style.display = "none";
+    document.getElementById("tela3").style.display = "block";
+    mostrarPergunta();
+}
+
+function mostrarPergunta(){
+    document.getElementById("tituloPergunta").innerHTML =
+        `Pergunta ${perguntaAtual + 1} de 6`;
+
+    document.getElementById("textoPergunta").innerHTML =
+        perguntas[perguntaAtual].pergunta;
+
+    const respostas = document.getElementById("respostas");
+    respostas.innerHTML = "";
+
+    perguntas[perguntaAtual].respostas.forEach(resposta => {
+        const botao = document.createElement("button");
+        botao.innerHTML = resposta;
+        botao.onclick = () => verificarResposta(resposta);
+        respostas.appendChild(botao);
+    });
+}
+
+function verificarResposta(resposta){
+    const pergunta = perguntas[perguntaAtual];
+
+    if(pergunta.correta === "TODAS" || resposta === pergunta.correta){
+        document.getElementById(`c${perguntaAtual + 1}`).innerHTML = "💜";
+
+        perguntaAtual++;
+
+        if(perguntaAtual < perguntas.length){
+            mostrarPergunta();
+        }else{
+            document.getElementById("tituloPergunta").innerHTML =
+                "Parabéns, meu amor";
+
+            document.getElementById("textoPergunta").innerHTML = `
+Você encontrou todas as respostas.
+
+Mas a verdade é que
+independente de tudo isso,
+você sempre seria a dona do meu coraçãozinho.
+
+Sua recompensa final está pronta...
+`;
+
+           document.getElementById("respostas").innerHTML =
+    document.getElementById("respostas").innerHTML =
+    `<button class="botaoBrilhante" onclick="abrirTelaSenha()">💌 Abrir Carta</button>`;
+        }
+    }else{
+        alert("Tem certeza, meu amor? 😊");
+    }
+}
+
+function abrirTelaSenha(){
+
+    document.getElementById("tela3").style.display = "none";
+    document.getElementById("tela4").style.display = "block";
+
+}
+
+function verificarSenha(){
+
+    const senha = document
+        .getElementById("senhaCarta")
+        .value
+        .trim()
+        .toLowerCase();
+
+    const mensagem = document.getElementById("mensagemSenha");
+
+    if(senha === "phamala"){
+
+        mensagem.innerHTML = "✨ Senha correta";
+
+        setTimeout(() => {
+
+            document.getElementById("mensagemSenha").innerHTML =
+    "✨ Carregando carta...";
+
+setTimeout(() => {
+    document.getElementById("tela4").style.display = "none";
+    document.getElementById("tela5").style.display = "block";
+}, 1200);
+
+        }, 800);
+
+    }else{
+
+        mensagem.innerHTML = "Senha incorreta.";
+
+    }
+
+}
+
+function abrirCarta(){
+    alert("Aqui vamos colocar sua carta ❤️");
+}
+</script>
+
+</body>
+</html>
